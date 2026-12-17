@@ -107,8 +107,9 @@ if (/^bell-0[1-5]$/.test(hash)) {
 }
 const captureMode = params.get("capture") === "creator";
 game.captureMode = captureMode;
-// Local flag for the sled third-body port across the five bell waybills.
-if (params.get("sled") === "1") game.sledPhysics = true;
+// Sled third-body physics is the default for the five bell waybills;
+// ?sled=0 keeps the previous flag-off behavior for local comparison.
+game.sledPhysics = params.get("sled") !== "0";
 document.body.classList.toggle("capture", captureMode);
 scene.add(game.root);
 game.world.camera = camera;

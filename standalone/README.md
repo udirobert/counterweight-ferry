@@ -18,9 +18,10 @@ Deploy the whole contents of `playtest/`, not `index.html` alone.
 
 Public game: https://opengame.io/g/8jnj59y6cb
 
-Currently published release: `ac4e606a-4a62-499d-9aa7-f16cb58509a5` /
-`SUB-7379` (version 6). It is entered in Game Jam #1 as Puzzle & casual plus the
-ElevenLabs, fal and Meshy sponsor tracks.
+Currently published release: `eb1ea362-54e7-4415-8993-3ca95106ac7e` /
+`SUB-17728` (version 6.2). It is entered in Game Jam #1 as Puzzle & casual plus the
+ElevenLabs, fal and Meshy sponsor tracks. The previous depth release was
+`SUB-7379` / release `ac4e606a-4a62-499d-9aa7-f16cb58509a5` (version 6).
 
 OpenGame challenge links use join codes, not the local hash form:
 
@@ -34,17 +35,20 @@ https://opengame.io/g/8jnj59y6cb?join=BELL05
 
 For direct local/offline use, `#bell-01` through `#bell-05` select waybills and
 `#fog-bell` remains an alias for `bell-01`. Creator capture composition is
-`?capture=creator#bell-02` on a direct build.
+`?capture=creator#bell-02` on a direct build. Local builds run sled physics on
+the bell waybills by default; add `?sled=0` to compare the previous flag-off
+bell behavior.
 
 The old Netlify site `wick-sound-ferry.netlify.app` has been deleted and now
 returns 404. Do not use or revive those links for the OpenGame release.
 
 ## Gameplay and host behavior in the current local build
 
-The current `playtest/index.html` keeps the published OpenGame depth release
-`SUB-7379` as its flag-off behavior and adds the local sled third-body port
-behind `?sled=1`. It includes the complete second tester-feedback pass plus
-prototype changes:
+The current `playtest/index.html` (published as `SUB-17728`, version 6.2) runs
+the sled third-body model on all five fog-bell waybills by default; the glass
+crossing is unchanged. Local builds can pass `?sled=0` to compare the previous
+flag-off bell behavior. It includes the complete second tester-feedback pass
+plus prototype changes:
 
 Second-pass safe-fix layer:
 
@@ -93,7 +97,7 @@ Narrative/depth direction recorded after publication:
   seeded random-input audit clearly worse than intentional play before it is
   considered for deployment.
 
-Current local escalation prototype, not deployed:
+Earlier escalation prototype (historical, superseded by the sled port below):
 
 - `bell-02` introduces the live sling earlier, while `bell-03` adds visible
   ratchet teeth and removes backward correction as a free recovery action.
@@ -112,14 +116,15 @@ Progress snapshots use `sessionStorage` and are scoped to the tab/session.
 Sound preference uses `localStorage` as a player setting. Neither mechanism
 stores identity, text input, a user agent or a persistent analytics visitor ID.
 
-## Sled third-body port and consequence layer (behind `sledPhysics`)
+## Sled third-body port and consequence layer (live in 6.2)
 
 The bell/sled is a third body with its own position and velocity: Mara pushes
 from behind, braces from in front, or steps seaward to release it; Bram's trim
 steers the deck; the brake clamps the sled dead at the cost of a catch; delivery
-requires it to rest on the ramp plate. All five bell waybills are ported behind
-the `sledPhysics` flag (`?sled=1` locally); the glass crossing and the live
-flag-off behavior are unchanged.
+requires it to rest on the ramp plate. All five bell waybills now use the sled
+model by default in the standalone build (published in `SUB-17728`, version 6.2);
+local builds can pass `?sled=0` to compare the previous flag-off bell behavior,
+and the glass crossing is unchanged.
 
 - `bell-01` **Walk it** (par 6): hold the handle and push her to the ramp; releasing on the high stern slope rolls her back into the stern rail.
 - `bell-02` **She rolls** (par 4): trim before the first push, release, then level her before the lip. Keep all three keeper's marks (*Soft landing*, *Hands off*, *One push*).
@@ -127,7 +132,7 @@ flag-off behavior are unchanged.
 - `bell-04` **Swell tide** (par 3): let the swell carry her and trim near the crest.
 - `bell-05` **Read the plumb** (par 3, no cleat): let her run untrimmed and she spills; trim before the lip with the swell to finish clean.
 
-Consequence layer build 1 is included behind the flag: soft/hard landings and
+Consequence layer build 1 is included in the standalone build: soft/hard landings and
 misaligned ramp-lip or stern-rail slams crack the bell (visible fractures, chips,
 clang, deck jolt and crew flinch); a third crack splits the bell and restarts the
 waybill on recovery; keeper's marks appear on the receipt; the bell hums while
@@ -168,21 +173,38 @@ npm run build        # node build.cjs
 opengame check . --build
 ```
 
-Current verified state of the local build (flag-off matches the live depth
-release; the `?sled=1` sled port is headless-verified only):
+Current verified state of the published build (version 6.2):
 
-- 229/229 headless checks pass, including the flagged five-waybill sled port
-  and consequence layer build 1
-- `opengame check . --build`: no blockers
-- published live game remains `SUB-7379` / release
-  `ac4e606a-4a62-499d-9aa7-f16cb58509a5`; flag-off behavior and the browser
-  evidence below belong to that published release
-- published-release browser checks: rope-sling cue, swell slack-water cue,
-  `bell-04` clean delivery and mystery receipt
+- 229/229 headless checks pass, including the five-waybill sled port and
+  consequence layer build 1
+- 40/40 Playwright browser checks pass in a Daytona sandbox (desktop
+  1280x720 and 390x844 mobile), plus the default-on and `?sled=0` comparison
+  checks
+- `opengame check . --build`: no blockers in 12 files; deployed build hash
+  `64271508...` matched the sandbox-verified artifact
+- published live game is `SUB-17728` / release
+  `eb1ea362-54e7-4415-8993-3ca95106ac7e` (version 6.2)
+- post-publication iframe checks: `?join=BELL04` exposes sled **Swell tide**
+  (`WICK SOUND · BELL-04 · 5/6`); default page still opens **Get the glass ashore**
+- earlier depth-release browser checks (rope-sling cue, swell slack-water cue,
+  `bell-04` clean delivery and mystery receipt) remain in evidence below
 - earlier local browser checks passed at desktop and 390x844, and reload
   restoration for sound intent and crossing position was browser-verified
+- real-phone playtesting and human audio listening remain outstanding
 
 Evidence:
+
+Sled build and live verification:
+
+- `evidence/sled-bell-02-delivered.png`
+- `evidence/sled-bell-04-delivered.png`
+- `evidence/sled-bell-05-two-cracks.png`
+- `evidence/sled-bell-05-spill.png`
+- `evidence/sled-bell-01-split.png`
+- `evidence/sled-mobile-bell-01-delivered.png`
+- `evidence/live-sled-bell04-opening.png`
+
+Earlier depth and feedback captures:
 
 - `evidence/depth-sling.png`
 - `evidence/depth-swell-opening.png`
@@ -199,13 +221,22 @@ progress persistence, sound persistence and OpenGame SDK wiring.
 
 ## Deployment result and rollback references
 
+The sled third-body port and consequence layer build 1 was published on Dec 17
+as `SUB-17728`, release `eb1ea362-54e7-4415-8993-3ca95106ac7e`, version 6.2.
+The first push (`SUB-17715`, version 6.1) kept sled physics behind `?sled=1`;
+live checking showed OpenGame loads the game iframe without query parameters, so
+6.2 enables sled physics by default and keeps `?sled=0` for local comparison.
+Live iframe verification on `?join=BELL04` showed `WICK SOUND · BELL-04 · 5/6`
+and the sled **Swell tide** brief; the default page still opens the glass
+crossing. Evidence: `evidence/live-sled-bell04-opening.png`.
+
 The depth prototype was published on Dec 6 as `SUB-7379`, release
 `ac4e606a-4a62-499d-9aa7-f16cb58509a5`, version 6. OpenGame initially refused
 the first attempt with `deploy_day_limited`; a scheduled retry reran the test
 suite and deployed once the rolling quota opened. The published jam entry keeps
 Puzzle & casual plus the ElevenLabs, fal and Meshy tracks.
 
-Live public verification after publication:
+Live public verification after publication (depth release `SUB-7379`):
 
 - `https://opengame.io/g/8jnj59y6cb?join=BELL04` opened the correct swell
   waybill in the iframe, with the slack-water opening copy.
@@ -222,7 +253,7 @@ Evidence:
 - `evidence/live-depth-bell03-sling.png`
 - `evidence/live-depth-bell04-delivery.png`
 
-Rollback/fallback references, because this project is not a git repository:
+Rollback/fallback references:
 
 - `../safe-feedback2/` — prior verified feedback build and exact HTML
 - `../depth-prototype/` — exact depth build/sources as deployed

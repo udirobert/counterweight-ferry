@@ -1,8 +1,8 @@
 # Counterweight Ferry
 
-**Current game:** https://opengame.io/g/8jnj59y6cb — live on OpenGame as Game Jam #1 entry `SUB-7379` (release `ac4e606a-4a62-499d-9aa7-f16cb58509a5`, version 6). The jam entry is in Puzzle & casual plus the ElevenLabs, fal and Meshy sponsor tracks. Waybill invite links use OpenGame join codes: `?join=BELL01` through `?join=BELL05`; for example https://opengame.io/g/8jnj59y6cb?join=BELL01.
+**Current game:** https://opengame.io/g/8jnj59y6cb — live on OpenGame as Game Jam #1 entry `SUB-17728` (release `eb1ea362-54e7-4415-8993-3ca95106ac7e`, version 6.2). The jam entry is in Puzzle & casual plus the ElevenLabs, fal and Meshy sponsor tracks. Waybill invite links use OpenGame join codes: `?join=BELL01` through `?join=BELL05`; for example https://opengame.io/g/8jnj59y6cb?join=BELL01.
 
-**Build state:** the depth prototype is now live as `SUB-7379` / release `ac4e606a-4a62-499d-9aa7-f16cb58509a5` (version 6). It adds rope-sling momentum, a readable swell crossing, Mara/Bram character presence and mystery receipts. The previous verified feedback build remains preserved in `safe-feedback2/` as the rollback/fallback, and the exact depth build/sources are preserved in `depth-prototype/`. Live browser verification after publication completed `BELL-04` clean at par and confirmed the `BELL-03` sling cue through the public OpenGame iframe. The local candidate not yet deployed adds the five-waybill sled third-body port and consequence layer build 1 behind the `sledPhysics` flag (`?sled=1` locally); it is headless-verified only (see the Dec 17 section below).
+**Build state:** the sled third-body port and consequence layer build 1 are now live as `SUB-17728` / release `eb1ea362-54e7-4415-8993-3ca95106ac7e` (version 6.2). All five fog-bell waybills use the sled model by default while the glass opener is unchanged. The earlier depth release remains `SUB-7379` / release `ac4e606a-4a62-499d-9aa7-f16cb58509a5` (version 6); the feedback build is preserved in `safe-feedback2/` and the depth build/sources in `depth-prototype/` as rollback references. Local builds keep a `?sled=0` flag to compare the previous flag-off bell behavior. Post-publication browser verification confirmed `BELL-04` shows the sled **Swell tide** copy through the public OpenGame iframe and the default page still opens the glass crossing (see the Dec 17 section below).
 
 **Git repository:** https://github.com/udirobert/counterweight-ferry. Enable the committed secret-scanning hook in a fresh clone with `git config core.hooksPath .githooks`; the pre-commit hook blocks staged secrets and credential files, and `.gitignore` excludes dependencies, local tooling state, backups, root evidence captures and scratch media.
 
@@ -121,11 +121,12 @@ Greybox plan:
 
 Risks: twitchiness, solvability (continuous routes must be proven by the harness, not by hand), readability (the plumb and safe band stay primary), and scope (this rewrites the balance core, so it stays flagged until proven).
 
-## Sled third-body port and consequence layer build 1 - Dec 17 (local, behind `sledPhysics` / `?sled=1`)
+## Sled third-body port and consequence layer build 1 - Dec 17 (live as `SUB-17728`)
 
-All five bell waybills are now ported to the sled third-body model behind the
-`sledPhysics` flag; flag-off live behavior and the glass crossing are unchanged.
-`bell-01` **Walk it** (par 6, walk/push, stern-rail crack on an early release),
+All five bell waybills are now live on the sled third-body model as `SUB-17728` /
+release `eb1ea362-54e7-4415-8993-3ca95106ac7e` (version 6.2); the glass crossing
+is unchanged. Local builds can pass `?sled=0` to compare the previous flag-off
+bell behavior. `bell-01` **Walk it** (par 6, walk/push, stern-rail crack on an early release),
 `bell-02` **She rolls** (par 4, trim-push-release-pretrim, all three keeper's
 marks), `bell-03` **Let her run** (par 3, release and pretrim before the lip),
 `bell-04` **Swell tide** (par 3, ride the swell and trim near the crest) and
@@ -135,8 +136,28 @@ plate crack the bell, as does a stern-rail slam; cracks show on the carried and
 hung casting with chips, clang, deck jolt and crew flinch; a third crack splits
 the bell and recovery restarts the waybill; keeper's marks (*Soft landing*,
 *Hands off*, *One push*) ride on the receipt; rolling hum and soft ring/hard clang
-use the existing audio path. Headless suite: 229/229 checks, production build and
-`opengame check . --build` clean (not yet deployed or browser/playtested). Build 2
+use the existing audio path.
+
+Verification before publication: 229/229 headless checks pass; 40/40 Playwright
+browser checks pass in a Daytona sandbox (desktop 1280x720 and 390x844 mobile)
+covering flag-off glass opening/delivery, all five sled waybills, all three
+keeper's marks, two-crack arrival, spill/recovery, split/recovery, creator
+capture, sound toggle and all eight audio assets, plus a focused check that a
+plain `#bell-01` opens **Walk it** and `?sled=0` keeps the old waybill; the
+production build and `opengame check . --build` are clean (12 files,
+`treeSha256 f51fdbd2...`). A first deploy (`SUB-17715`, version 6.1) kept sled
+behind `?sled=1`, but live inspection showed OpenGame loads the game frame at
+`.../index.html` without query parameters; 6.2 therefore enables sled physics
+by default and keeps `?sled=0` for local comparison. Live public iframe checks
+on 6.2 showed `?join=BELL04` opening `WICK SOUND · BELL-04 · 5/6` with the
+**Swell tide** sled brief, and the default page still opening **Get the glass
+ashore**. Evidence: [BELL-02 delivery and marks](standalone/evidence/sled-bell-02-delivered.png),
+[BELL-05 two cracks](standalone/evidence/sled-bell-05-two-cracks.png),
+[BELL-05 spill](standalone/evidence/sled-bell-05-spill.png),
+[BELL-01 split](standalone/evidence/sled-bell-01-split.png),
+[390x844 mobile](standalone/evidence/sled-mobile-bell-01-delivered.png) and
+[live BELL-04](standalone/evidence/live-sled-bell04-opening.png).
+Real-phone playtesting and human audio listening remain outstanding. Build 2
 (rope strands, delivery commit, salvage, buoys, channel run/finale, voyage
 persistence) remains.
 
