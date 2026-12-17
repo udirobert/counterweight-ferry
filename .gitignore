@@ -1,4 +1,47 @@
+# OS and editor noise
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Dependencies and local tooling state
 node_modules/
 .opengame/
 .netlify/
+.vercel/
+.cache/
+.parcel-cache/
+*.log
+npm-debug.log*
+
+# Local secrets and credentials (templates may be committed)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+credentials.json
+service-account*.json
+.npmrc
+
+# Local backups, reference captures and scratch media
+/brake-physics-candidate/
+/depth-prototype/
+/depth-ratchet-prototype/
+/safe-feedback2/
+/sandbox-deploy/
+/evidence/
+/gallows-loop-1080p-upscale-UNIDENTIFIED.mp4
+
+# Build/test scratch
+coverage/
+*.tgz

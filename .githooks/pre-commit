@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+"use strict";
+
+const { execFileSync } = require("node:child_process");
+const path = require("node:path");
+
+const MAX_SCAN_BYTES = 2 * 1024 * 1024;
+const ALLOWED_ENV_FILES = new Set([".env.example", ".env.sample", ".env.template"]);
+
+function git(args, options = {}) {
+  return execFileSync("git", args, { maxBuffer: 32 * 1024 * 1024, ...options });
+}
+
+let top;
+try {
+  top = git(["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+} catch {
+  console.error("pre-commit: not inside a git repository.");
+  process.exit(1);
+}
+process.chdir(top);
+
+const staged = git(["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"], {
+  encoding: "utf8",
+})
+  .split("\0")
+  .filter(Boolean);
+
+const problems = [];
+
+function checkFilename(file) {
+  const base = path.posix.basename(file);
+  if (
+    file.startsWith(".opengame/") ||
+    file.startsWith(".netlify/") ||
+    file.includes("/.opengame/") ||
+    file.includes("/.netlify/")
+  ) {
+    problems.push({ file, rule: "local deployment state" });
+    return;
+  }
+  if (base === ".env" || (base.startsWith(".env.") && !ALLOWED_ENV_FILES.has(base))) {
+    problems.push({ file, rule: "environment file" });
+    return;
+  }
+  if (/\.(pem|key|p12|pfx)$/i.test(base)) {
+    problems.push({ file, rule: "private key or certificate file" });
+    return;
+  }
+  if (/^(id_rsa|id_dsa|id_ecdsa|id_ed25519|credentials\.json|service-account.*\.json)$/i.test(base)) {
+    problems.push({ file, rule: "credential file" });
+  }
+}
+
+const contentRules = [
+  { name: "GitHub token", re: /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/ },
+  { name: "AWS access key", re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/ },
+  { name: "private key block", re: /-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/ },
+  { name: "API key (sk-*)", re: /\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}\b/ },
+  { name: "Stripe live key", re: /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/ },
+  { name: "Slack token", re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/ },
+  { name: "Google API key", re: /\bAIza[0-9A-Za-z_-]{35}\b/ },
+  { name: "Hugging Face token", re: /\bhf_[A-Za-z0-9]{30,}\b/ },
+  {
+    name: "hardcoded secret assignment",
+    re: /\b(?:GITLAWB_API_KEY|NETLIFY_AUTH_TOKEN|OPENAI_API_KEY|ANTHROPIC_API_KEY|GITHUB_TOKEN|GH_TOKEN|AWS_SECRET_ACCESS_KEY|STRIPE_SECRET_KEY)\b\s*[:=]\s*["']?(?!\$\{|\$[A-Z_]|<|your[_-]|example|placeholder|changeme|dummy|xxx|test)[A-Za-z0-9_\-./+]{12,}/i,
+  },
+  {
+    name: "generic secret env assignment",
+    re: /^\s*(?:export\s+)?[A-Z][A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PASSWD|PRIVATE_KEY|ACCESS_KEY|API_KEY)[A-Z0-9_]*\s*[:=]\s*["']?(?!\$\{|\$[A-Z_]|<|your[_-]|example|placeholder|changeme|dummy|xxx|test)[A-Za-z0-9_\-./+]{12,}/i,
+  },
+];
+
+for (const file of staged) {
+  checkFilename(file);
+
+  let buf;
+  try {
+    buf = git(["show", `:${file}`]);
+  } catch {
+    continue;
+  }
+  if (!buf || buf.length === 0 || buf.length > MAX_SCAN_BYTES) continue;
+  if (buf.includes(0)) continue; // binary asset
+
+  const lines = buf.toString("utf8").split(/\r?\n/);
+  for (const rule of contentRules) {
+    const flags = rule.re.flags.replace(/g/g, "");
+    const re = new RegExp(rule.re.source, flags);
+    for (let i = 0; i < lines.length; i++) {
+      if (re.test(lines[i])) {
+        problems.push({ file, line: i + 1, rule: rule.name });
+        break;
+      }
+    }
+  }
+}
+
+if (problems.length > 0) {
+  console.error("Pre-commit blocked: possible secrets or credential files are staged:");
+  const seen = new Set();
+  for (const problem of problems) {
+    const key = `${problem.file}:${problem.line ?? ""}:${problem.rule}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const location = problem.line ? `${problem.file}:${problem.line}` : problem.file;
+    console.error(`  ${location} — ${problem.rule}`);
+  }
+  console.error("Remove the secret from the staged changes (values are intentionally not shown), then commit again.");
+  process.exit(1);
+}

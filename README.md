@@ -4,6 +4,8 @@
 
 **Build state:** the depth prototype is now live as `SUB-7379` / release `ac4e606a-4a62-499d-9aa7-f16cb58509a5` (version 6). It adds rope-sling momentum, a readable swell crossing, Mara/Bram character presence and mystery receipts. The previous verified feedback build remains preserved in `safe-feedback2/` as the rollback/fallback, and the exact depth build/sources are preserved in `depth-prototype/`. Live browser verification after publication completed `BELL-04` clean at par and confirmed the `BELL-03` sling cue through the public OpenGame iframe. The local candidate not yet deployed adds the five-waybill sled third-body port and consequence layer build 1 behind the `sledPhysics` flag (`?sled=1` locally); it is headless-verified only (see the Dec 17 section below).
 
+**Git repository:** https://github.com/udirobert/counterweight-ferry. Enable the committed secret-scanning hook in a fresh clone with `git config core.hooksPath .githooks`; the pre-commit hook blocks staged secrets and credential files, and `.gitignore` excludes dependencies, local tooling state, backups, root evidence captures and scratch media.
+
 **Netlify mirror:** deleted. The old `wick-sound-ferry.netlify.app` links now 404 and must not be used. Netlify measurement notes below are historical unless reactivated for a non-OpenGame mirror.
 
 **Nilo edition (account required):** https://play.nilo.io/play/bfeOowt7A90OfEindp3d. Still the original one-crossing release; the second crossing has not been synced there. Published with cloning off; not a jam submission. The first outside tester saw either a broken forwarded link or a Google/Discord login and never reached the game.
