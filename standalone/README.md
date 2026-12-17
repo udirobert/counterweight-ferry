@@ -110,7 +110,7 @@ Earlier escalation prototype (historical, superseded by the sled port below):
   `opengame check . --build` with no blockers in 12 files.
 - Browser evidence: `evidence/ratchet-browser.png` and
   `evidence/bell05-spill-browser.png`. Brake physics update: the cleat now physically arrests most sling momentum when it catches, so spending a catch can be a deliberate stabilization tactic; `bell-04` also finishes slightly high statically, making favorable water/sling timing part of the solution rather than merely a hazard. The exact candidate is preserved at
-  `../depth-ratchet-prototype/`; the published live game is still `SUB-7379`.
+  `../depth-ratchet-prototype/`; the current live game is `SUB-17728` (see above).
 
 Progress snapshots use `sessionStorage` and are scoped to the tab/session.
 Sound preference uses `localStorage` as a player setting. Neither mechanism
