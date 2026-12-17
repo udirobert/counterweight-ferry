@@ -1,0 +1,74 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Counterweight Ferry",
+  "tagline": "The counterweight is another person.",
+  "description": "Balance a tipping harbor ferry by moving two crew members. Deliver lamp glass, then solve five fog-bell waybills in as few moves as possible.",
+  "genre": "puzzle-casual",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "playtest"
+  },
+  "controls": [
+    "keyboard",
+    "mouse"
+  ],
+  "players": {
+    "mode": "single"
+  },
+  "leaderboards": [
+    {
+      "key": "fewest_moves",
+      "order": "asc",
+      "label": "Fewest moves",
+      "min": 1,
+      "max": 99,
+      "scoreLabel": "Moves",
+      "format": "integer",
+      "keep": "best",
+      "columns": [
+        {
+          "key": "catches",
+          "label": "Catches",
+          "format": "integer",
+          "order": "asc",
+          "sortable": true,
+          "min": 0,
+          "max": 99
+        }
+      ],
+      "variants": [
+        {
+          "key": "level",
+          "label": "Waybill",
+          "values": [
+            {
+              "key": "glass",
+              "label": "Glass"
+            },
+            {
+              "key": "bell-01",
+              "label": "Bell 01"
+            },
+            {
+              "key": "bell-02",
+              "label": "Bell 02"
+            },
+            {
+              "key": "bell-03",
+              "label": "Bell 03"
+            },
+            {
+              "key": "bell-04",
+              "label": "Bell 04"
+            },
+            {
+              "key": "bell-05",
+              "label": "Bell 05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

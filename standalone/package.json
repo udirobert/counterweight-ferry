@@ -1,0 +1,16 @@
+{
+  "name": "ferry-standalone",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Account-free single-file host for Counterweight Ferry",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test-crossings.cjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.9",
+    "@opengamehq/sdk": "0.5.1",
+    "esbuild": "0.21.5",
+    "three": "0.187.0"
+  }
+}

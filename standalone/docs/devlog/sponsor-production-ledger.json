@@ -1,0 +1,146 @@
+{
+  "approval": "Owner approved pilot caps: 2,000 ElevenLabs Creator credits, US$0.25 fal, 30 Meshy credits.",
+  "generated_at": "2026-12-05T03:05:51.249Z",
+  "elevenlabs": [
+    {
+      "key": "harbor-loop",
+      "kind": "sound-effect",
+      "provider_model": "eleven_text_to_sound_v2",
+      "prompt": "Quiet cold harbor at night, gentle water lapping against a wooden ferry hull and stone quay, occasional rope creak, no music, no birds, no voices, seamless loop",
+      "duration_seconds": 12,
+      "loop": true,
+      "estimated_credits": 200,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/harbor-loop.mp3",
+      "bytes": 193140
+    },
+    {
+      "key": "bell-toll",
+      "kind": "sound-effect",
+      "provider_model": "eleven_text_to_sound_v2",
+      "prompt": "Single deep brass harbor bell toll, warm metallic resonance, outdoor fog, dignified, no music",
+      "duration_seconds": 2.4,
+      "loop": false,
+      "estimated_credits": 200,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/bell-toll.mp3",
+      "bytes": 39331
+    },
+    {
+      "key": "cleat-catch",
+      "kind": "sound-effect",
+      "provider_model": "eleven_text_to_sound_v2",
+      "prompt": "Small brass cleat catching a steel pin, sharp mechanical clank, dry close sound",
+      "duration_seconds": 0.8,
+      "loop": false,
+      "estimated_credits": 200,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/cleat-catch.mp3",
+      "bytes": 13835
+    },
+    {
+      "key": "sled-release",
+      "kind": "sound-effect",
+      "provider_model": "eleven_text_to_sound_v2",
+      "prompt": "Wooden cargo sled releasing from a small metal catch, soft thunk and short sliding wood, dry close sound",
+      "duration_seconds": 0.9,
+      "loop": false,
+      "estimated_credits": 200,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/sled-release.mp3",
+      "bytes": 15089
+    },
+    {
+      "key": "gull-cry",
+      "kind": "sound-effect",
+      "provider_model": "eleven_text_to_sound_v2",
+      "prompt": "One distant seagull cry over a quiet harbor, natural, restrained, not cartoonish",
+      "duration_seconds": 1.6,
+      "loop": false,
+      "estimated_credits": 200,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/gull-cry.mp3",
+      "bytes": 26792
+    },
+    {
+      "key": "keeper-open",
+      "kind": "voice",
+      "provider_model": "eleven_turbo_v2_5",
+      "voice": "Brian",
+      "prompt": "The lamp needs its glass. Mind your trim.",
+      "estimated_credits": 41,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/keeper-open.mp3",
+      "bytes": 44346
+    },
+    {
+      "key": "keeper-caught",
+      "kind": "voice",
+      "provider_model": "eleven_turbo_v2_5",
+      "voice": "Brian",
+      "prompt": "She's caught. Shift the weight.",
+      "estimated_credits": 31,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/keeper-caught.mp3",
+      "bytes": 33897
+    },
+    {
+      "key": "keeper-delivered",
+      "kind": "voice",
+      "provider_model": "eleven_turbo_v2_5",
+      "voice": "Brian",
+      "prompt": "Bell hung. The post boat has your signal.",
+      "estimated_credits": 41,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/elevenlabs/keeper-delivered.mp3",
+      "bytes": 42674
+    }
+  ],
+  "fal": [
+    {
+      "key": "waybill-illustration",
+      "kind": "image",
+      "provider_model": "fal-ai/flux/dev",
+      "prompt": "Painterly maritime game illustration of a small brass harbor fog bell bolted to a wooden cargo sled on the deck of a small tipping ferry, distant lighthouse and stone quay in cold blue mist, warm brass focal point, simple readable shapes, hand-painted gouache texture, no text, no letters, no logo, no people close-up",
+      "estimated_cost_usd": 0.025,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/fal/waybill-illustration.jpg",
+      "bytes": 838405,
+      "request_id": "01a2442a-83ba-7b62-ac03-f70a62a2730d"
+    },
+    {
+      "key": "share-artwork",
+      "kind": "image",
+      "provider_model": "fal-ai/flux/dev",
+      "prompt": "Cinematic painterly wide game key art: a tiny harbor ferry tilting under a heavy brass fog bell on a wooden sled, two tiny crew figures counterbalancing it, lighthouse lamp and empty bell frame on a stone quay, cold blue-green fog, warm brass and lantern highlights, readable silhouette, hand-painted gouache texture, no text, no letters, no logo",
+      "estimated_cost_usd": 0.05,
+      "file": "/Users/udingethe/dev/games/counterweight-ferry/standalone/assets/generated/fal/share-artwork.jpg",
+      "bytes": 383759,
+      "request_id": "01a2442a-a1f5-78c2-8b51-a0a3078ee0df"
+    }
+  ],
+  "elevenlabs_estimated_credits": 1113,
+  "fal_estimated_cost_usd": "0.075",
+  "meshy": [
+    {
+      "key": "fog-bell",
+      "kind": "model",
+      "provider_model": "Meshy T3 Preview image-to-3D",
+      "input_image": "art/waybill.png",
+      "input_image_sha256": "086a9c67ee24425151921cb5b0efde4299a4dd7287cf768df1d41c6df5979cdd",
+      "prompt": "Image-to-3D generation from the fal-derived Wick Sound harbor bell waybill artwork; no separate text prompt was recorded in the web session.",
+      "poly_count_target": 3000,
+      "topology": "quad",
+      "downloaded_format": "fbx",
+      "source_file": "assets/generated/meshy/harbor-bell-source.fbx",
+      "source_sha256": "e692338744484a507bc9ad99bb8b63200dd7ce94835c03663e5e8d8eb6d02eb5",
+      "source_bytes": 125132,
+      "shipped_file": "assets/generated/meshy/fog-bell.glb",
+      "shipped_sha256": "6890f42748364cc71399bde0be02e3ae6c202b3b4e4b7cc4f59f67395086c2c1",
+      "shipped_bytes": 84912,
+      "conversion": "Blender FBX import; loose-part separation; bell body, crown and clapper isolated; bottom-centred; exported as GLB. Mast, ropes, pillar and sled geometry from the whole-scene generation were not shipped.",
+      "estimated_meshy_credits": 20,
+      "integration": "Loaded by the game with GLTFLoader as fog-bell.glb; replaces the procedural bell on the cargo sled and the delivered bell on the quay frame. The sled, cleat and waybill tag remain procedural gameplay geometry.",
+      "evidence": [
+        "evidence/meshy-viewer.png",
+        "evidence/meshy-viewer2.png",
+        "evidence/meshy-ingame-bell-v2.png",
+        "evidence/meshy-ingame-delivery.png"
+      ],
+      "generated_at": "2026-12-05T03:20:00Z"
+    }
+  ],
+  "meshy_estimated_credits": 20,
+  "integrated_at": "2026-12-05T03:35:46Z"
+}
